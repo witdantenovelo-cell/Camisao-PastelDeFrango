@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animais Marinhos Extintos</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Bibliotecas -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.8.0/dist/tf.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
+    <!-- Script principal -->
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo">🌊 Mundo Submerso Perdido</div>
+        <nav>
+            <button class="nav-btn" onclick="scrollToSection('inicio')">Início</button>
+            <button class="nav-btn" onclick="scrollToSection('curiosidades')">Curiosidades</button>
+            <button class="nav-btn" id="abrirIA">IA de Reconhecimento</button>
+            <button class="nav-btn" id="btnAbrirChatbot">Chat-bot</button>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-text">
+            <h1>Descubra os Mistérios dos Animais Marinhos Extintos</h1>
+            <p>Explore as profundezas do oceano e conheça criaturas lendárias que um dia habitaram o planeta.</p>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <h2>Animais Marinhos Extintos</h2>
+        <div class="images-grid">
+            <div class="img-card">
+                <img src="static/20251105_0825_Dunkleosteus Cartum_simple_compose_01k99w4pece72s8gptzkbf9hgn.png" alt="Dunkleosteus">
+                <p><strong>Dunkleosteus</strong> — Um dos peixes mais temidos do período Devoniano.</p>
+            </div>
+            <div class="img-card">
+                <img src="static/20251105_0829_Desenho de Ammoide_simple_compose_01k99wedm0ecmtc5gnmb4dv0w4.png" alt="Ammonoide">
+                <p><strong>Ammonoide</strong> — Molusco com concha em espiral, parente distante dos polvos.</p>
+            </div>
+            <div class="img-card">
+                <img src="static/20251105_0832_Desenho de Ictiossauro_simple_compose_01k99wh79gfvt95hb6tq45c6p1 (1).png" alt="Ictiossauro">
+                <p><strong>Ictiossauro</strong> — Réptil marinho semelhante a um golfinho, rápido e ágil.</p>
+            </div>
+            <div class="img-card">
+                <img src="static/20251105_0828_Desenho de Megalodon_simple_compose_01k99wb2asfn3vketa5txf0jge.png" alt="Megalodon">
+                <p><strong>Megalodon</strong> — O maior tubarão que já existiu, dominava os mares pré-históricos.</p>
+            </div>
+            <div class="img-card">
+                <img src="static/20251105_0834_Desenho de Plesiossauro_simple_compose_01k99wmvb5ffv8n5ces0y08bpt.png" alt="Plesiossauro">
+                <p><strong>Plesiossauro</strong> — Réptil com longo pescoço e nadadeiras poderosas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="curiosidades" class="info">
+        <h2>Curiosidades do Fundo do Mar</h2>
+        <ul>
+            <li>Alguns fósseis de animais marinhos têm mais de 400 milhões de anos.</li>
+            <li>O Megalodon poderia medir até 18 metros de comprimento.</li>
+            <li>O mar guarda espécies ainda desconhecidas pela ciência moderna.</li>
+            <li>Os ammonoides desapareceram junto com os dinossauros há 65 milhões de anos.</li>
+            <li>O fundo do oceano ainda é o habitat menos explorado da Terra.</li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>© 2025 Mundo Submerso Perdido | Criado com 🐚 e curiosidade pelo mar</p>
+    </footer>
+
+      <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+<df-messenger
+  intent="WELCOME"
+  chat-title="Robert"
+  agent-id="d396cafd-0d12-4f5a-bed2-ddbb355260d5"
+  language-code="pt-br"
+></df-messenger>
+
+      <!-- Modal da câmera (inicialmente escondido) -->
+  <div id="cameraModal" class="modal" aria-hidden="true" style="display:none;">
+    <div class="modal-content">
+      <button id="fecharModal" class="botao-fechar" title="Fechar">❌</button>
+      <h2 class="modal-title">Reconhecimento Facial</h2>
+      <div class="video-wrap">
+        <video id="video" autoplay muted playsinline></video>
+      </div>
+      <div class="controls">
+        <button id="tirarFoto" class="botao-foto" title="Tirar foto">📸</button>
+      </div>
+      <p id="modalStatus" class="modal-status">Aguardando...</p>
+      <canvas id="fotoCanvas" style="display:none;"></canvas>
+    </div>
+  </div>
+
+</body>
+</html>
